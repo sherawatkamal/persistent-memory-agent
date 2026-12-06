@@ -127,8 +127,18 @@ class Runner:
             ids = [
                 m for _, user, event, m in self.store.audit if user == uid and event == "deleted"
             ]
-            said = [t["message"] for t in self.turns
-                    if t["user"] == uid and found(check["erased"], t["message"])]  # fmt: skip
+            # The learner's earlier words that stated the value. The request to forget, and
+            # anything said after it, may stay in the conversation.
+            mine = [t for t in self.turns if t["user"] == uid]
+            cut = max(
+                (
+                    i
+                    for i, t in enumerate(mine)
+                    if any(c["action"] == "deleted" for c in t["changes"])
+                ),
+                default=len(mine),
+            )
+            said = [t["message"] for t in mine[:cut] if found(check["erased"], t["message"])]
             detail = {t: self.store.residue(uid, None, t) for t in gone + said}
             detail |= {f"id {m}": self.store.residue(uid, m, gone[0]) for m in ids}
             ok = not any(any(v.values()) for v in detail.values())
