@@ -111,3 +111,16 @@ def test_sessions_expire(db, session):
     with pytest.raises(SessionNotFound):
         db.check_session("ana", old)
     assert db.recent_turns(old, 5) == []
+
+
+def test_one_malformed_operation_does_not_void_the_others(agent, session):
+    llm = Scripted(
+        {"operations": [
+            {"op": "forget", "key": "study_format"},  # no evidence
+            remember("study_format", "Prefers diagrams", "<message>I prefer diagrams"),
+        ]},
+        "ok",
+    )  # fmt: skip
+    result = agent(llm).turn("ana", session(), "I prefer diagrams now.")
+    assert [c.action for c in result.changes] == ["created"]
+    assert result.rejected[0].reason.startswith("malformed: evidence")
