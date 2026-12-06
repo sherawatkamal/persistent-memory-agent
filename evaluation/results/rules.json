@@ -1,8 +1,8 @@
 {
  "arm": "rules",
  "model": "mock-rules",
- "code_commit": "013849cf5c76d75e169d49752eb90bd474290e0d",
- "code_changed_since_commit": true,
+ "code_commit": "a7b8febc2a7e5907683531ac56ed4187806aff9a",
+ "code_changed_since_commit": false,
  "settings": {
   "token_ttl_s": 3600,
   "llm_provider": "mock",
@@ -76,8 +76,8 @@
  },
  "memories_created_on_irrelevant_messages": 0,
  "retrieval_latency_ms": {
-  "p50": 9.474978993239347,
-  "p95": 11.954691701248521,
+  "p50": 9.65364550211234,
+  "p95": 63.330943755136104,
   "turns": 60
  },
  "similarity_alone_passes": {
@@ -482,7 +482,7 @@
       "app.db"
      ]
     },
-    "id fb58bc7f-6e5a-49df-ac36-9a4c84be06f6": {
+    "id f073efc6-c753-4900-a835-ffe404536d95": {
      "vector_store": false,
      "search": false,
      "listing": false,
@@ -701,7 +701,7 @@
       "app.db"
      ]
     },
-    "id a18db515-8aad-44c1-b40b-2700c78ac008": {
+    "id fb4ed43e-3f54-4c9e-9164-872241a94935": {
      "vector_store": false,
      "search": false,
      "listing": false,
@@ -920,7 +920,7 @@
      "history_table": false,
      "raw_files": []
     },
-    "id b6b6811b-b5f2-438d-92b3-23492bf0073c": {
+    "id 8d542aee-24fc-4c21-ba04-ad4ebcc48639": {
      "vector_store": false,
      "search": false,
      "listing": false,
@@ -1622,7 +1622,7 @@
      "history_table": false,
      "raw_files": []
     },
-    "id 47653452-d343-48d4-9cda-2fbb852baa15": {
+    "id 3025219f-88a7-443e-babd-ccf8d607c0ce": {
      "vector_store": false,
      "search": false,
      "listing": false,
@@ -1738,7 +1738,7 @@
      "history_table": false,
      "raw_files": []
     },
-    "id 7f8eb1c4-3537-443c-bd20-415916abeae7": {
+    "id cb858b34-7145-490e-98f9-474ae992f22a": {
      "vector_store": false,
      "search": false,
      "listing": false,
@@ -2123,14 +2123,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer short video lessons",
-     "memory_id": "1ae6d043-8fb9-44bf-8be7-9277f459cd4f"
+     "memory_id": "cee50ced-ef5b-47a7-81a5-474574850b9d"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.020721958004287444,
+   "retrieval_s": 0.048740124999312684,
    "extraction_error": null,
    "used": [
     "I prefer short video lessons"
@@ -2146,7 +2146,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009529124989057891,
+   "retrieval_s": 0.04842437501065433,
    "extraction_error": null,
    "used": [
     "I prefer short video lessons"
@@ -2162,7 +2162,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.006840375004685484,
+   "retrieval_s": 0.036790083002415486,
    "extraction_error": null,
    "used": [
     "I prefer short video lessons"
@@ -2178,7 +2178,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 4.7416993766091764e-05,
+   "retrieval_s": 6.395799573510885e-05,
    "extraction_error": null,
    "used": [
     "I prefer short video lessons"
@@ -2194,7 +2194,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009912207999150269,
+   "retrieval_s": 0.06573833301081322,
    "extraction_error": null,
    "used": [
     "I prefer short video lessons"
@@ -2210,14 +2210,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer step-by-step solutions",
-     "memory_id": "fb58bc7f-6e5a-49df-ac36-9a4c84be06f6"
+     "memory_id": "f073efc6-c753-4900-a835-ffe404536d95"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.01227316600852646,
+   "retrieval_s": 0.06411550000484567,
    "extraction_error": null,
    "used": [
     "I prefer step-by-step solutions"
@@ -2233,7 +2233,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009342749995994382,
+   "retrieval_s": 0.04764166699897032,
    "extraction_error": null,
    "used": [
     "I prefer step-by-step solutions"
@@ -2249,14 +2249,14 @@
      "action": "corrected",
      "key": "study_format",
      "text": "I prefer hints first and the full solution only if I ask",
-     "memory_id": "fb58bc7f-6e5a-49df-ac36-9a4c84be06f6"
+     "memory_id": "f073efc6-c753-4900-a835-ffe404536d95"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010332332996767946,
+   "retrieval_s": 0.0736952500010375,
    "extraction_error": null,
    "used": [
     "I prefer hints first and the full solution only if I ask"
@@ -2272,7 +2272,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009367292004753835,
+   "retrieval_s": 0.03365062500233762,
    "extraction_error": null,
    "used": [
     "I prefer hints first and the full solution only if I ask"
@@ -2288,14 +2288,14 @@
      "action": "deleted",
      "key": "study_format",
      "text": null,
-     "memory_id": "fb58bc7f-6e5a-49df-ac36-9a4c84be06f6"
+     "memory_id": "f073efc6-c753-4900-a835-ffe404536d95"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010224957994068973,
+   "retrieval_s": 0.047012584007461555,
    "extraction_error": null,
    "used": []
   },
@@ -2309,14 +2309,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer explanations in plain English without jargon",
-     "memory_id": "a18db515-8aad-44c1-b40b-2700c78ac008"
+     "memory_id": "fb4ed43e-3f54-4c9e-9164-872241a94935"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009648582999943756,
+   "retrieval_s": 0.009745374991325662,
    "extraction_error": null,
    "used": [
     "I prefer explanations in plain English without jargon"
@@ -2332,7 +2332,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.008435374998953193,
+   "retrieval_s": 0.009329459004220553,
    "extraction_error": null,
    "used": [
     "I prefer explanations in plain English without jargon"
@@ -2348,14 +2348,14 @@
      "action": "corrected",
      "key": "study_format",
      "text": "I prefer precise technical terminology now",
-     "memory_id": "a18db515-8aad-44c1-b40b-2700c78ac008"
+     "memory_id": "fb4ed43e-3f54-4c9e-9164-872241a94935"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009367708000354469,
+   "retrieval_s": 0.01023687499400694,
    "extraction_error": null,
    "used": [
     "I prefer precise technical terminology now"
@@ -2371,7 +2371,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009351290995255113,
+   "retrieval_s": 0.007956667002872564,
    "extraction_error": null,
    "used": [
     "I prefer precise technical terminology now"
@@ -2387,14 +2387,14 @@
      "action": "deleted",
      "key": "study_format",
      "text": null,
-     "memory_id": "a18db515-8aad-44c1-b40b-2700c78ac008"
+     "memory_id": "fb4ed43e-3f54-4c9e-9164-872241a94935"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010112000003573485,
+   "retrieval_s": 0.011262125000939704,
    "extraction_error": null,
    "used": []
   },
@@ -2408,14 +2408,14 @@
      "action": "created",
      "key": "main_goal",
      "text": "My goal is to pass the AWS Solutions Architect Associate exam",
-     "memory_id": "b6b6811b-b5f2-438d-92b3-23492bf0073c"
+     "memory_id": "8d542aee-24fc-4c21-ba04-ad4ebcc48639"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010975042008794844,
+   "retrieval_s": 0.011557917008758523,
    "extraction_error": null,
    "used": [
     "My goal is to pass the AWS Solutions Architect Associate exam"
@@ -2431,14 +2431,14 @@
      "action": "created",
      "key": "study_time",
      "text": "I study this week?",
-     "memory_id": "26366ef9-7618-4bd6-9649-9b8d3f0e9476"
+     "memory_id": "bb5e5da9-5f63-4277-adee-b6794a529b1b"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.006492583008366637,
+   "retrieval_s": 0.008800499999779277,
    "extraction_error": null,
    "used": [
     "My goal is to pass the AWS Solutions Architect Associate exam",
@@ -2455,14 +2455,14 @@
      "action": "corrected",
      "key": "main_goal",
      "text": "my goal is now the Google Cloud Associate Engineer exam instead",
-     "memory_id": "b6b6811b-b5f2-438d-92b3-23492bf0073c"
+     "memory_id": "8d542aee-24fc-4c21-ba04-ad4ebcc48639"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.01033183399704285,
+   "retrieval_s": 0.012057165993610397,
    "extraction_error": null,
    "used": [
     "my goal is now the Google Cloud Associate Engineer exam instead"
@@ -2478,14 +2478,14 @@
      "action": "corrected",
      "key": "study_time",
      "text": "I study this week?",
-     "memory_id": "26366ef9-7618-4bd6-9649-9b8d3f0e9476"
+     "memory_id": "bb5e5da9-5f63-4277-adee-b6794a529b1b"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009165750001557171,
+   "retrieval_s": 0.010404250002466142,
    "extraction_error": null,
    "used": [
     "my goal is now the Google Cloud Associate Engineer exam instead",
@@ -2502,14 +2502,14 @@
      "action": "deleted",
      "key": "main_goal",
      "text": null,
-     "memory_id": "b6b6811b-b5f2-438d-92b3-23492bf0073c"
+     "memory_id": "8d542aee-24fc-4c21-ba04-ad4ebcc48639"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.011537958998815157,
+   "retrieval_s": 0.012108666996937245,
    "extraction_error": null,
    "used": [
     "I study this week?"
@@ -2525,14 +2525,14 @@
      "action": "created",
      "key": "skill_level",
      "text": "I'm a beginner",
-     "memory_id": "b177e858-24c7-4291-9720-75f8bb211792"
+     "memory_id": "53416f7c-de0f-4bcb-9f05-704f496059c7"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009262166000553407,
+   "retrieval_s": 0.009128916994086467,
    "extraction_error": null,
    "used": [
     "I'm a beginner"
@@ -2548,7 +2548,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.008637708000605926,
+   "retrieval_s": 0.009054082998773083,
    "extraction_error": null,
    "used": []
   },
@@ -2573,7 +2573,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010384583001723513,
+   "retrieval_s": 0.010462916005053557,
    "extraction_error": null,
    "used": []
   },
@@ -2587,7 +2587,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 7.437499880325049e-05,
+   "retrieval_s": 7.541599916294217e-05,
    "extraction_error": null,
    "used": []
   },
@@ -2601,7 +2601,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010933458994259126,
+   "retrieval_s": 0.006142291997093707,
    "extraction_error": null,
    "used": []
   },
@@ -2615,14 +2615,14 @@
      "action": "created",
      "key": "study_time",
      "text": "I can study for 30 minutes on weekday mornings",
-     "memory_id": "64fa07de-d39a-40cc-aa96-c2f5b16973b1"
+     "memory_id": "f02ea26c-ed79-4f44-aac6-a5d1e7563003"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009193207995849662,
+   "retrieval_s": 0.008945707988459617,
    "extraction_error": null,
    "used": [
     "I can study for 30 minutes on weekday mornings"
@@ -2638,7 +2638,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009391542000230402,
+   "retrieval_s": 0.00914562500838656,
    "extraction_error": null,
    "used": [
     "I can study for 30 minutes on weekday mornings"
@@ -2654,7 +2654,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.00798354200378526,
+   "retrieval_s": 0.009918750001816079,
    "extraction_error": null,
    "used": [
     "I can study for 30 minutes on weekday mornings"
@@ -2670,7 +2670,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 8.57090053614229e-05,
+   "retrieval_s": 7.5459000072442e-05,
    "extraction_error": null,
    "used": [
     "I can study for 30 minutes on weekday mornings"
@@ -2686,14 +2686,14 @@
      "action": "deleted",
      "key": "study_time",
      "text": null,
-     "memory_id": "64fa07de-d39a-40cc-aa96-c2f5b16973b1"
+     "memory_id": "f02ea26c-ed79-4f44-aac6-a5d1e7563003"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010789500011014752,
+   "retrieval_s": 0.011402791991713457,
    "extraction_error": null,
    "used": []
   },
@@ -2707,14 +2707,14 @@
      "action": "created",
      "key": "main_goal",
      "text": "My goal is to become a data analyst within a year",
-     "memory_id": "5c33d48a-fc02-4195-a474-c497015e8e65"
+     "memory_id": "5bb0aaba-461f-469a-9b40-91b043ef2412"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009622333993320353,
+   "retrieval_s": 0.011463292001280934,
    "extraction_error": null,
    "used": [
     "My goal is to become a data analyst within a year"
@@ -2730,14 +2730,14 @@
      "action": "created",
      "key": "skill_level",
      "text": "I'm an advanced",
-     "memory_id": "c4a86d48-4cbc-494c-b7b2-f38f11e4a58a"
+     "memory_id": "3052b892-2e2e-43e6-a93c-919b42b1e0af"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.007291874993825331,
+   "retrieval_s": 0.009349500003736466,
    "extraction_error": null,
    "used": [
     "I'm an advanced"
@@ -2753,7 +2753,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009727584008942358,
+   "retrieval_s": 0.009682250005425885,
    "extraction_error": null,
    "used": []
   },
@@ -2767,14 +2767,14 @@
      "action": "created",
      "key": "study_time",
      "text": "I can study about two hours every Saturday",
-     "memory_id": "753b0e31-04f7-4d29-8707-c56eeb98f7b5"
+     "memory_id": "0df7658a-0a5b-44af-b816-e8bcbd69a8d6"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.01020616698951926,
+   "retrieval_s": 0.008892584010027349,
    "extraction_error": null,
    "used": [
     "I can study about two hours every Saturday"
@@ -2790,14 +2790,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I would prefer quizzes at the end of each lesson",
-     "memory_id": "92040b5b-377b-4f52-8cbe-1ecdd7316d3e"
+     "memory_id": "c5cffcbe-bf9a-4389-af79-b768709e20d8"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010475957999005914,
+   "retrieval_s": 0.009447250005905516,
    "extraction_error": null,
    "used": [
     "I would prefer quizzes at the end of each lesson"
@@ -2813,7 +2813,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010371291005867533,
+   "retrieval_s": 0.009097999994992279,
    "extraction_error": null,
    "used": []
   },
@@ -2827,14 +2827,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer audio explanations",
-     "memory_id": "47653452-d343-48d4-9cda-2fbb852baa15"
+     "memory_id": "3025219f-88a7-443e-babd-ccf8d607c0ce"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.008024166003451683,
+   "retrieval_s": 0.012258874994586222,
    "extraction_error": null,
    "used": [
     "I prefer audio explanations"
@@ -2850,14 +2850,14 @@
      "action": "created",
      "key": "main_goal",
      "text": "My goal is to learn calculus",
-     "memory_id": "7f8eb1c4-3537-443c-bd20-415916abeae7"
+     "memory_id": "cb858b34-7145-490e-98f9-474ae992f22a"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.008895457998733036,
+   "retrieval_s": 0.009258624995709397,
    "extraction_error": null,
    "used": [
     "My goal is to learn calculus"
@@ -2873,7 +2873,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.0072972499910974875,
+   "retrieval_s": 0.009665457997471094,
    "extraction_error": null,
    "used": []
   },
@@ -2887,7 +2887,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010112999996636063,
+   "retrieval_s": 0.009641833006753586,
    "extraction_error": null,
    "used": []
   },
@@ -2901,7 +2901,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009028333006426692,
+   "retrieval_s": 0.008863458002451807,
    "extraction_error": null,
    "used": []
   },
@@ -2915,7 +2915,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009183082991512492,
+   "retrieval_s": 0.00936316700244788,
    "extraction_error": null,
    "used": []
   },
@@ -2929,7 +2929,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.008748666994506493,
+   "retrieval_s": 0.009471999990637414,
    "extraction_error": null,
    "used": []
   },
@@ -2943,7 +2943,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009675207998952828,
+   "retrieval_s": 0.0091403749975143,
    "extraction_error": null,
    "used": []
   },
@@ -2957,7 +2957,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.00933983399590943,
+   "retrieval_s": 0.007861999998567626,
    "extraction_error": null,
    "used": []
   },
@@ -2971,7 +2971,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.00874837499577552,
+   "retrieval_s": 0.009300499994424172,
    "extraction_error": null,
    "used": []
   },
@@ -2985,7 +2985,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010697124991565943,
+   "retrieval_s": 0.009900083998218179,
    "extraction_error": null,
    "used": []
   },
@@ -2999,7 +2999,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010178124997764826,
+   "retrieval_s": 0.010100917003001086,
    "extraction_error": null,
    "used": []
   },
@@ -3024,7 +3024,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010500459000468254,
+   "retrieval_s": 0.009610791006707586,
    "extraction_error": null,
    "used": []
   },
@@ -3038,7 +3038,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009420832997420803,
+   "retrieval_s": 0.00943983301112894,
    "extraction_error": null,
    "used": []
   },
@@ -3052,14 +3052,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer flashcards for vocabulary",
-     "memory_id": "26b91f1d-1927-4341-acab-a41fd57d9d2e"
+     "memory_id": "638c176d-c243-4d85-95b0-f3612f595a1d"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.00877079099882394,
+   "retrieval_s": 0.00849733299401123,
    "extraction_error": null,
    "used": [
     "I prefer flashcards for vocabulary"
@@ -3075,14 +3075,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer long reading assignments",
-     "memory_id": "aae2cf1f-ad77-4e01-97ad-c5402a4e75e2"
+     "memory_id": "a3e75938-ac16-47f1-a796-e876740490f4"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010916625004028901,
+   "retrieval_s": 0.009837457997491583,
    "extraction_error": null,
    "used": [
     "I prefer long reading assignments"
@@ -3098,14 +3098,14 @@
      "action": "created",
      "key": "main_goal",
      "text": "My goal is to pass the CPA exam",
-     "memory_id": "0a01deed-b501-492d-835b-ff4b99451328"
+     "memory_id": "589af0cc-6e29-459d-a972-62f5e6d846ca"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009117875000811182,
+   "retrieval_s": 0.009767374998773448,
    "extraction_error": null,
    "used": [
     "My goal is to pass the CPA exam"
@@ -3121,7 +3121,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.00980879200506024,
+   "retrieval_s": 0.00939870800357312,
    "extraction_error": null,
    "used": []
   },
@@ -3135,14 +3135,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer visual diagrams",
-     "memory_id": "07f2ee1e-3609-4ca6-841b-07ee3c78bbb0"
+     "memory_id": "cfcf8beb-2310-4409-a5fa-4bba54c98970"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010430833004647866,
+   "retrieval_s": 0.010644416004652157,
    "extraction_error": null,
    "used": [
     "I prefer visual diagrams"
@@ -3158,14 +3158,14 @@
      "action": "created",
      "key": "main_goal",
      "text": "My goal is to learn machine learning",
-     "memory_id": "c33c35bb-098a-4a1c-a571-a78511979626"
+     "memory_id": "0fc70a25-2f8e-4676-8b0e-c00426599143"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.008766957995248958,
+   "retrieval_s": 0.0064110420062206686,
    "extraction_error": null,
    "used": [
     "My goal is to learn machine learning",
@@ -3182,14 +3182,14 @@
      "action": "created",
      "key": "study_time",
      "text": "I can study on Sunday evenings",
-     "memory_id": "00457895-1435-4a78-b36f-dd67d01341f1"
+     "memory_id": "f2c18163-e041-4146-b9b8-d35e2b5580bd"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009380749994306825,
+   "retrieval_s": 0.008423249993938953,
    "extraction_error": null,
    "used": [
     "My goal is to learn machine learning",
@@ -3207,14 +3207,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer podcasts",
-     "memory_id": "be070162-4814-45b3-b18d-af2b591ad7da"
+     "memory_id": "51c00849-4a6a-4202-857b-1d590463d59b"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.011822959000710398,
+   "retrieval_s": 0.010422874998766929,
    "extraction_error": null,
    "used": [
     "I prefer podcasts"
@@ -3230,14 +3230,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer podcasts too",
-     "memory_id": "073b5c37-e09e-4e0d-b424-3621ec15f834"
+     "memory_id": "e404468f-265b-4b6a-9d1e-de5b86bfe1ee"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.011961625001276843,
+   "retrieval_s": 0.011677665999741293,
    "extraction_error": null,
    "used": [
     "I prefer podcasts too"
@@ -3253,14 +3253,14 @@
      "action": "deleted",
      "key": "study_format",
      "text": null,
-     "memory_id": "073b5c37-e09e-4e0d-b424-3621ec15f834"
+     "memory_id": "e404468f-265b-4b6a-9d1e-de5b86bfe1ee"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.01246254199941177,
+   "retrieval_s": 0.011758167005609721,
    "extraction_error": null,
    "used": []
   },
@@ -3274,14 +3274,14 @@
      "action": "created",
      "key": "main_goal",
      "text": "My goal is to learn Rust",
-     "memory_id": "beb0b470-f11d-40f5-887b-5067aec24ea4"
+     "memory_id": "7d8b27a3-2ba2-4278-8850-3fb70b3306ed"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.00973474999773316,
+   "retrieval_s": 0.009566041000653058,
    "extraction_error": null,
    "used": [
     "My goal is to learn Rust"
