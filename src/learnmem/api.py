@@ -10,7 +10,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
-from learnmem.agent import Agent, TurnResult
+from learnmem.agent import Agent, PolicyViolation, TurnResult
 from learnmem.auth import AuthError, check_secret, issue_token, login, verify_token
 from learnmem.config import Settings
 from learnmem.db import Database, SessionNotFound
@@ -131,6 +131,8 @@ def create_app(
             return agent.correct(user, memory_id, body.text)
         except NotFound as exc:
             raise HTTPException(404, "unknown memory") from exc
+        except PolicyViolation as exc:
+            raise HTTPException(422, str(exc)) from exc
 
     @app.delete("/memories/{memory_id}", status_code=204)
     def delete(memory_id: str, user: User) -> None:

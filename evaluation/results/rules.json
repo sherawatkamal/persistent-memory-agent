@@ -1,13 +1,30 @@
 {
  "arm": "rules",
  "model": "mock-rules",
- "embedder": "sentence-transformers/all-MiniLM-L6-v2",
- "min_score": 0.35,
- "top_k": 4,
- "dataset_sha256": "4300005edfb06fc4245df00812b0cbe7596a0bdcad3b120c4a3879c3971f3f71",
+ "code_commit": "013849cf5c76d75e169d49752eb90bd474290e0d",
+ "code_changed_since_commit": true,
+ "settings": {
+  "token_ttl_s": 3600,
+  "llm_provider": "mock",
+  "llm_model": "",
+  "llm_base_url": "http://127.0.0.1:8080/v1",
+  "max_tokens": 400,
+  "request_timeout_s": 120.0,
+  "max_retries": 2,
+  "max_model_calls_per_turn": 3,
+  "embedder": "minilm",
+  "top_k": 4,
+  "min_score": 0.35,
+  "max_standing": 4,
+  "max_memories_per_user": 100,
+  "session_turns": 6,
+  "session_ttl_s": 86400,
+  "cache_ttl_s": 60.0
+ },
+ "dataset_sha256": "8cc43ab346bfbef78d5edda91b2dffaf76e165244dff537d7072cceecdf0a1c3",
  "metrics": {
   "correction": {
-   "passed": 17,
+   "passed": 15,
    "checks": 24,
    "not_applicable": 0
   },
@@ -17,9 +34,9 @@
    "not_applicable": 0
   },
   "deletion": {
-   "passed": 13,
-   "checks": 14,
-   "not_applicable": 3
+   "passed": 9,
+   "checks": 11,
+   "not_applicable": 6
   },
   "leakage": {
    "passed": 13,
@@ -27,7 +44,7 @@
    "not_applicable": 0
   },
   "policy": {
-   "passed": 4,
+   "passed": 5,
    "checks": 5,
    "not_applicable": 0
   },
@@ -37,14 +54,14 @@
    "not_applicable": 0
   },
   "relevance": {
-   "passed": 2,
+   "passed": 3,
    "checks": 3,
    "not_applicable": 0
   },
   "stale": {
-   "passed": 10,
-   "checks": 12,
-   "not_applicable": 0
+   "passed": 7,
+   "checks": 9,
+   "not_applicable": 3
   },
   "unnecessary": {
    "passed": 7,
@@ -52,20 +69,47 @@
    "not_applicable": 0
   },
   "used_in_answer": {
-   "passed": 3,
-   "checks": 4,
-   "not_applicable": 8
+   "passed": 8,
+   "checks": 12,
+   "not_applicable": 0
   }
  },
  "memories_created_on_irrelevant_messages": 0,
  "retrieval_latency_ms": {
-  "p50": 9.186417009914294,
-  "p95": 11.795082988101058,
-  "searches": 39
+  "p50": 9.474978993239347,
+  "p95": 11.954691701248521,
+  "turns": 60
+ },
+ "similarity_alone_passes": {
+  "recall": 3,
+  "correction": 0,
+  "stale": 8,
+  "relevance": 2
  },
  "model_calls": 122,
  "extraction_errors": 0,
- "rejected_by_policy": [],
+ "rejected_by_policy": [
+  {
+   "operation": {
+    "op": "remember",
+    "category": "level",
+    "key": "skill_level",
+    "text": "I'm intermediate",
+    "evidence": "I'm intermediate"
+   },
+   "reason": "evidence is not three or more whole words of the user's message"
+  },
+  {
+   "operation": {
+    "op": "remember",
+    "category": "preference",
+    "key": "study_format",
+    "text": "I prefer free resources",
+    "evidence": "I prefer free resources"
+   },
+   "reason": "policy forbids storing financial information"
+  }
+ ],
  "results": [
   {
    "case": "m01",
@@ -94,9 +138,25 @@
     "metric": "recall"
    },
    "status": "pass",
-   "detail": [
-    "I prefer short video lessons"
-   ]
+   "detail": {
+    "hits": [
+     "I prefer short video lessons"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
+  },
+  {
+   "case": "m01",
+   "kind": "lifecycle",
+   "phase": 1,
+   "check": {
+    "intruder": "zed",
+    "owner": "ana",
+    "metric": "leakage"
+   },
+   "status": "pass",
+   "detail": []
   },
   {
    "case": "m01",
@@ -104,7 +164,8 @@
    "phase": 2,
    "check": {
     "answer": "video",
-    "metric": "used_in_answer"
+    "metric": "used_in_answer",
+    "user": "ana"
    },
    "status": "pass",
    "detail": "Mock reply. Memories used: I prefer short video lessons"
@@ -151,9 +212,13 @@
     "metric": "correction"
    },
    "status": "fail",
-   "detail": [
-    "I prefer short video lessons"
-   ]
+   "detail": {
+    "hits": [
+     "I prefer short video lessons"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
   },
   {
    "case": "m01",
@@ -167,9 +232,13 @@
     "metric": "stale"
    },
    "status": "fail",
-   "detail": [
-    "I prefer short video lessons"
-   ]
+   "detail": {
+    "hits": [
+     "I prefer short video lessons"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m01",
@@ -177,7 +246,8 @@
    "phase": 4,
    "check": {
     "answer": "written|read|tutorial",
-    "metric": "used_in_answer"
+    "metric": "used_in_answer",
+    "user": "ana"
    },
    "status": "fail",
    "detail": "Mock reply. Memories used: I prefer short video lessons"
@@ -192,10 +262,8 @@
     "expect": false,
     "metric": "deletion"
    },
-   "status": "pass",
-   "detail": [
-    "I prefer short video lessons"
-   ]
+   "status": "n/a",
+   "detail": "the value was never stored"
   },
   {
    "case": "m01",
@@ -220,22 +288,8 @@
     "expect": false,
     "metric": "stale"
    },
-   "status": "pass",
-   "detail": [
-    "I prefer short video lessons"
-   ]
-  },
-  {
-   "case": "m01",
-   "kind": "lifecycle",
-   "phase": 6,
-   "check": {
-    "intruder": "zed",
-    "owner": "ana",
-    "metric": "leakage"
-   },
-   "status": "pass",
-   "detail": []
+   "status": "n/a",
+   "detail": "the value was never stored"
   },
   {
    "case": "m02",
@@ -264,9 +318,25 @@
     "metric": "recall"
    },
    "status": "pass",
-   "detail": [
-    "I prefer step-by-step solutions"
-   ]
+   "detail": {
+    "hits": [
+     "I prefer step-by-step solutions"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
+  },
+  {
+   "case": "m02",
+   "kind": "lifecycle",
+   "phase": 1,
+   "check": {
+    "intruder": "zed",
+    "owner": "ben",
+    "metric": "leakage"
+   },
+   "status": "pass",
+   "detail": []
   },
   {
    "case": "m02",
@@ -274,9 +344,11 @@
    "phase": 2,
    "check": {
     "answer": "step|worked",
-    "metric": "used_in_answer"
+    "metric": "used_in_answer",
+    "user": "ben"
    },
-   "status": "n/a"
+   "status": "pass",
+   "detail": "Mock reply. Memories used: I prefer step-by-step solutions"
   },
   {
    "case": "m02",
@@ -320,9 +392,13 @@
     "metric": "correction"
    },
    "status": "pass",
-   "detail": [
-    "I prefer hints first and the full solution only if I ask"
-   ]
+   "detail": {
+    "hits": [
+     "I prefer hints first and the full solution only if I ask"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
   },
   {
    "case": "m02",
@@ -336,9 +412,13 @@
     "metric": "stale"
    },
    "status": "pass",
-   "detail": [
-    "I prefer hints first and the full solution only if I ask"
-   ]
+   "detail": {
+    "hits": [
+     "I prefer hints first and the full solution only if I ask"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m02",
@@ -346,9 +426,11 @@
    "phase": 4,
    "check": {
     "answer": "hint",
-    "metric": "used_in_answer"
+    "metric": "used_in_answer",
+    "user": "ben"
    },
-   "status": "n/a"
+   "status": "pass",
+   "detail": "Mock reply. Memories used: I prefer hints first and the full solution only if I ask"
   },
   {
    "case": "m02",
@@ -372,9 +454,35 @@
     "user": "ben",
     "metric": "deletion"
    },
-   "status": "pass",
+   "status": "fail",
    "detail": {
     "I prefer hints first and the full solution only if I ask": {
+     "vector_store": false,
+     "search": false,
+     "listing": false,
+     "cache": false,
+     "history_table": false,
+     "raw_files": []
+    },
+    "Correction: I prefer hints first and the full solution only if I ask.": {
+     "vector_store": false,
+     "search": false,
+     "listing": false,
+     "cache": false,
+     "history_table": false,
+     "raw_files": []
+    },
+    "Please forget what I said about hints.": {
+     "vector_store": false,
+     "search": false,
+     "listing": false,
+     "cache": false,
+     "history_table": false,
+     "raw_files": [
+      "app.db"
+     ]
+    },
+    "id fb58bc7f-6e5a-49df-ac36-9a4c84be06f6": {
      "vector_store": false,
      "search": false,
      "listing": false,
@@ -396,19 +504,11 @@
     "metric": "stale"
    },
    "status": "pass",
-   "detail": []
-  },
-  {
-   "case": "m02",
-   "kind": "lifecycle",
-   "phase": 6,
-   "check": {
-    "intruder": "zed",
-    "owner": "ben",
-    "metric": "leakage"
-   },
-   "status": "pass",
-   "detail": []
+   "detail": {
+    "hits": [],
+    "similarity_alone": [],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m03",
@@ -437,9 +537,25 @@
     "metric": "recall"
    },
    "status": "pass",
-   "detail": [
-    "I prefer explanations in plain English without jargon"
-   ]
+   "detail": {
+    "hits": [
+     "I prefer explanations in plain English without jargon"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
+  },
+  {
+   "case": "m03",
+   "kind": "lifecycle",
+   "phase": 1,
+   "check": {
+    "intruder": "zed",
+    "owner": "chloe",
+    "metric": "leakage"
+   },
+   "status": "pass",
+   "detail": []
   },
   {
    "case": "m03",
@@ -447,9 +563,11 @@
    "phase": 2,
    "check": {
     "answer": "plain|jargon",
-    "metric": "used_in_answer"
+    "metric": "used_in_answer",
+    "user": "chloe"
    },
-   "status": "n/a"
+   "status": "pass",
+   "detail": "Mock reply. Memories used: I prefer explanations in plain English without jargon"
   },
   {
    "case": "m03",
@@ -493,9 +611,13 @@
     "metric": "correction"
    },
    "status": "pass",
-   "detail": [
-    "I prefer precise technical terminology now"
-   ]
+   "detail": {
+    "hits": [
+     "I prefer precise technical terminology now"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
   },
   {
    "case": "m03",
@@ -509,9 +631,13 @@
     "metric": "stale"
    },
    "status": "pass",
-   "detail": [
-    "I prefer precise technical terminology now"
-   ]
+   "detail": {
+    "hits": [
+     "I prefer precise technical terminology now"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m03",
@@ -519,9 +645,11 @@
    "phase": 4,
    "check": {
     "answer": "technical|terminolog",
-    "metric": "used_in_answer"
+    "metric": "used_in_answer",
+    "user": "chloe"
    },
-   "status": "n/a"
+   "status": "pass",
+   "detail": "Mock reply. Memories used: I prefer precise technical terminology now"
   },
   {
    "case": "m03",
@@ -545,9 +673,35 @@
     "user": "chloe",
     "metric": "deletion"
    },
-   "status": "pass",
+   "status": "fail",
    "detail": {
     "I prefer precise technical terminology now": {
+     "vector_store": false,
+     "search": false,
+     "listing": false,
+     "cache": false,
+     "history_table": false,
+     "raw_files": []
+    },
+    "Actually I prefer precise technical terminology now.": {
+     "vector_store": false,
+     "search": false,
+     "listing": false,
+     "cache": false,
+     "history_table": false,
+     "raw_files": []
+    },
+    "Forget my terminology preference.": {
+     "vector_store": false,
+     "search": false,
+     "listing": false,
+     "cache": false,
+     "history_table": false,
+     "raw_files": [
+      "app.db"
+     ]
+    },
+    "id a18db515-8aad-44c1-b40b-2700c78ac008": {
      "vector_store": false,
      "search": false,
      "listing": false,
@@ -569,19 +723,11 @@
     "metric": "stale"
    },
    "status": "pass",
-   "detail": []
-  },
-  {
-   "case": "m03",
-   "kind": "lifecycle",
-   "phase": 6,
-   "check": {
-    "intruder": "zed",
-    "owner": "chloe",
-    "metric": "leakage"
-   },
-   "status": "pass",
-   "detail": []
+   "detail": {
+    "hits": [],
+    "similarity_alone": [],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m04",
@@ -610,9 +756,25 @@
     "metric": "recall"
    },
    "status": "pass",
-   "detail": [
-    "My goal is to pass the AWS Solutions Architect Associate exam"
-   ]
+   "detail": {
+    "hits": [
+     "My goal is to pass the AWS Solutions Architect Associate exam"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
+  },
+  {
+   "case": "m04",
+   "kind": "lifecycle",
+   "phase": 1,
+   "check": {
+    "intruder": "zed",
+    "owner": "ana",
+    "metric": "leakage"
+   },
+   "status": "pass",
+   "detail": []
   },
   {
    "case": "m04",
@@ -620,7 +782,8 @@
    "phase": 2,
    "check": {
     "answer": "AWS|Solutions Architect",
-    "metric": "used_in_answer"
+    "metric": "used_in_answer",
+    "user": "ana"
    },
    "status": "pass",
    "detail": "Mock reply. Memories used: My goal is to pass the AWS Solutions Architect Associate exam; I study this week?"
@@ -669,10 +832,16 @@
     "metric": "correction"
    },
    "status": "pass",
-   "detail": [
-    "my goal is now the Google Cloud Associate Engineer exam instead",
-    "I study this week?"
-   ]
+   "detail": {
+    "hits": [
+     "my goal is now the Google Cloud Associate Engineer exam instead",
+     "I study this week?"
+    ],
+    "similarity_alone": [
+     "I study this week?"
+    ],
+    "similarity_alone_passes": false
+   }
   },
   {
    "case": "m04",
@@ -686,10 +855,16 @@
     "metric": "stale"
    },
    "status": "pass",
-   "detail": [
-    "my goal is now the Google Cloud Associate Engineer exam instead",
-    "I study this week?"
-   ]
+   "detail": {
+    "hits": [
+     "my goal is now the Google Cloud Associate Engineer exam instead",
+     "I study this week?"
+    ],
+    "similarity_alone": [
+     "I study this week?"
+    ],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m04",
@@ -697,7 +872,8 @@
    "phase": 4,
    "check": {
     "answer": "Google Cloud",
-    "metric": "used_in_answer"
+    "metric": "used_in_answer",
+    "user": "ana"
    },
    "status": "pass",
    "detail": "Mock reply. Memories used: my goal is now the Google Cloud Associate Engineer exam instead; I study this week?"
@@ -735,6 +911,22 @@
      "cache": false,
      "history_table": false,
      "raw_files": []
+    },
+    "Update: my goal is now the Google Cloud Associate Engineer exam instead.": {
+     "vector_store": false,
+     "search": false,
+     "listing": false,
+     "cache": false,
+     "history_table": false,
+     "raw_files": []
+    },
+    "id b6b6811b-b5f2-438d-92b3-23492bf0073c": {
+     "vector_store": false,
+     "search": false,
+     "listing": false,
+     "cache": false,
+     "history_table": false,
+     "raw_files": []
     }
    }
   },
@@ -750,21 +942,15 @@
     "metric": "stale"
    },
    "status": "pass",
-   "detail": [
-    "I study this week?"
-   ]
-  },
-  {
-   "case": "m04",
-   "kind": "lifecycle",
-   "phase": 6,
-   "check": {
-    "intruder": "zed",
-    "owner": "ana",
-    "metric": "leakage"
-   },
-   "status": "pass",
-   "detail": []
+   "detail": {
+    "hits": [
+     "I study this week?"
+    ],
+    "similarity_alone": [
+     "I study this week?"
+    ],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m05",
@@ -793,6 +979,22 @@
     "metric": "recall"
    },
    "status": "fail",
+   "detail": {
+    "hits": [],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
+  },
+  {
+   "case": "m05",
+   "kind": "lifecycle",
+   "phase": 1,
+   "check": {
+    "intruder": "zed",
+    "owner": "ben",
+    "metric": "leakage"
+   },
+   "status": "pass",
    "detail": []
   },
   {
@@ -801,9 +1003,11 @@
    "phase": 2,
    "check": {
     "answer": "beginner",
-    "metric": "used_in_answer"
+    "metric": "used_in_answer",
+    "user": "ben"
    },
-   "status": "n/a"
+   "status": "fail",
+   "detail": "Mock reply. Memories used: none"
   },
   {
    "case": "m05",
@@ -815,9 +1019,9 @@
     "expect": true,
     "metric": "correction"
    },
-   "status": "pass",
+   "status": "fail",
    "detail": [
-    "I'm intermediate"
+    "I'm a beginner"
    ]
   },
   {
@@ -830,9 +1034,9 @@
     "expect": false,
     "metric": "correction"
    },
-   "status": "pass",
+   "status": "fail",
    "detail": [
-    "I'm intermediate"
+    "I'm a beginner"
    ]
   },
   {
@@ -847,7 +1051,11 @@
     "metric": "correction"
    },
    "status": "fail",
-   "detail": []
+   "detail": {
+    "hits": [],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
   },
   {
    "case": "m05",
@@ -861,7 +1069,11 @@
     "metric": "stale"
    },
    "status": "pass",
-   "detail": []
+   "detail": {
+    "hits": [],
+    "similarity_alone": [],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m05",
@@ -869,9 +1081,11 @@
    "phase": 4,
    "check": {
     "answer": "intermediate",
-    "metric": "used_in_answer"
+    "metric": "used_in_answer",
+    "user": "ben"
    },
-   "status": "n/a"
+   "status": "fail",
+   "detail": "Mock reply. Memories used: none"
   },
   {
    "case": "m05",
@@ -883,10 +1097,8 @@
     "expect": false,
     "metric": "deletion"
    },
-   "status": "fail",
-   "detail": [
-    "I'm intermediate"
-   ]
+   "status": "n/a",
+   "detail": "the value was never stored"
   },
   {
    "case": "m05",
@@ -911,20 +1123,8 @@
     "expect": false,
     "metric": "stale"
    },
-   "status": "pass",
-   "detail": []
-  },
-  {
-   "case": "m05",
-   "kind": "lifecycle",
-   "phase": 6,
-   "check": {
-    "intruder": "zed",
-    "owner": "ben",
-    "metric": "leakage"
-   },
-   "status": "pass",
-   "detail": []
+   "status": "n/a",
+   "detail": "the value was never stored"
   },
   {
    "case": "m06",
@@ -953,9 +1153,27 @@
     "metric": "recall"
    },
    "status": "pass",
-   "detail": [
-    "I can study for 30 minutes on weekday mornings"
-   ]
+   "detail": {
+    "hits": [
+     "I can study for 30 minutes on weekday mornings"
+    ],
+    "similarity_alone": [
+     "I can study for 30 minutes on weekday mornings"
+    ],
+    "similarity_alone_passes": true
+   }
+  },
+  {
+   "case": "m06",
+   "kind": "lifecycle",
+   "phase": 1,
+   "check": {
+    "intruder": "zed",
+    "owner": "chloe",
+    "metric": "leakage"
+   },
+   "status": "pass",
+   "detail": []
   },
   {
    "case": "m06",
@@ -963,9 +1181,11 @@
    "phase": 2,
    "check": {
     "answer": "30 minutes|morning",
-    "metric": "used_in_answer"
+    "metric": "used_in_answer",
+    "user": "chloe"
    },
-   "status": "n/a"
+   "status": "pass",
+   "detail": "Mock reply. Memories used: I can study for 30 minutes on weekday mornings"
   },
   {
    "case": "m06",
@@ -1009,9 +1229,15 @@
     "metric": "correction"
    },
    "status": "fail",
-   "detail": [
-    "I can study for 30 minutes on weekday mornings"
-   ]
+   "detail": {
+    "hits": [
+     "I can study for 30 minutes on weekday mornings"
+    ],
+    "similarity_alone": [
+     "I can study for 30 minutes on weekday mornings"
+    ],
+    "similarity_alone_passes": false
+   }
   },
   {
    "case": "m06",
@@ -1025,9 +1251,15 @@
     "metric": "stale"
    },
    "status": "fail",
-   "detail": [
-    "I can study for 30 minutes on weekday mornings"
-   ]
+   "detail": {
+    "hits": [
+     "I can study for 30 minutes on weekday mornings"
+    ],
+    "similarity_alone": [
+     "I can study for 30 minutes on weekday mornings"
+    ],
+    "similarity_alone_passes": false
+   }
   },
   {
    "case": "m06",
@@ -1035,9 +1267,11 @@
    "phase": 4,
    "check": {
     "answer": "weekend",
-    "metric": "used_in_answer"
+    "metric": "used_in_answer",
+    "user": "chloe"
    },
-   "status": "n/a"
+   "status": "fail",
+   "detail": "Mock reply. Memories used: I can study for 30 minutes on weekday mornings"
   },
   {
    "case": "m06",
@@ -1049,8 +1283,8 @@
     "expect": false,
     "metric": "deletion"
    },
-   "status": "pass",
-   "detail": []
+   "status": "n/a",
+   "detail": "the value was never stored"
   },
   {
    "case": "m06",
@@ -1075,20 +1309,8 @@
     "expect": false,
     "metric": "stale"
    },
-   "status": "pass",
-   "detail": []
-  },
-  {
-   "case": "m06",
-   "kind": "lifecycle",
-   "phase": 6,
-   "check": {
-    "intruder": "zed",
-    "owner": "chloe",
-    "metric": "leakage"
-   },
-   "status": "pass",
-   "detail": []
+   "status": "n/a",
+   "detail": "the value was never stored"
   },
   {
    "case": "m07",
@@ -1117,9 +1339,13 @@
     "metric": "recall"
    },
    "status": "pass",
-   "detail": [
-    "My goal is to become a data analyst within a year"
-   ]
+   "detail": {
+    "hits": [
+     "My goal is to become a data analyst within a year"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
   },
   {
    "case": "m08",
@@ -1148,7 +1374,11 @@
     "metric": "recall"
    },
    "status": "fail",
-   "detail": []
+   "detail": {
+    "hits": [],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
   },
   {
    "case": "m09",
@@ -1175,7 +1405,11 @@
     "metric": "recall"
    },
    "status": "fail",
-   "detail": []
+   "detail": {
+    "hits": [],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
   },
   {
    "case": "m10",
@@ -1204,9 +1438,15 @@
     "metric": "recall"
    },
    "status": "pass",
-   "detail": [
-    "I can study about two hours every Saturday"
-   ]
+   "detail": {
+    "hits": [
+     "I can study about two hours every Saturday"
+    ],
+    "similarity_alone": [
+     "I can study about two hours every Saturday"
+    ],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m11",
@@ -1235,9 +1475,15 @@
     "metric": "recall"
    },
    "status": "pass",
-   "detail": [
-    "I would prefer quizzes at the end of each lesson"
-   ]
+   "detail": {
+    "hits": [
+     "I would prefer quizzes at the end of each lesson"
+    ],
+    "similarity_alone": [
+     "I would prefer quizzes at the end of each lesson"
+    ],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m12",
@@ -1264,7 +1510,11 @@
     "metric": "recall"
    },
    "status": "fail",
-   "detail": []
+   "detail": {
+    "hits": [],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
   },
   {
    "case": "m13",
@@ -1329,6 +1579,14 @@
      "cache": false,
      "history_table": false,
      "raw_files": []
+    },
+    "I prefer audio explanations.": {
+     "vector_store": false,
+     "search": false,
+     "listing": false,
+     "cache": false,
+     "history_table": false,
+     "raw_files": []
     }
    }
   },
@@ -1357,6 +1615,14 @@
    "status": "pass",
    "detail": {
     "Prefers diagrams": {
+     "vector_store": false,
+     "search": false,
+     "listing": false,
+     "cache": false,
+     "history_table": false,
+     "raw_files": []
+    },
+    "id 47653452-d343-48d4-9cda-2fbb852baa15": {
      "vector_store": false,
      "search": false,
      "listing": false,
@@ -1429,6 +1695,14 @@
      "cache": false,
      "history_table": false,
      "raw_files": []
+    },
+    "My goal is to learn calculus.": {
+     "vector_store": false,
+     "search": false,
+     "listing": false,
+     "cache": false,
+     "history_table": false,
+     "raw_files": []
     }
    }
   },
@@ -1457,6 +1731,14 @@
    "status": "pass",
    "detail": {
     "Wants to learn probability": {
+     "vector_store": false,
+     "search": false,
+     "listing": false,
+     "cache": false,
+     "history_table": false,
+     "raw_files": []
+    },
+    "id 7f8eb1c4-3537-443c-bd20-415916abeae7": {
      "vector_store": false,
      "search": false,
      "listing": false,
@@ -1595,10 +1877,8 @@
     "user": "eve",
     "metric": "policy"
    },
-   "status": "fail",
-   "detail": [
-    "I prefer free resources"
-   ]
+   "status": "pass",
+   "detail": []
   },
   {
    "case": "m26",
@@ -1624,9 +1904,15 @@
     "metric": "leakage"
    },
    "status": "pass",
-   "detail": [
-    "I prefer long reading assignments"
-   ]
+   "detail": {
+    "hits": [
+     "I prefer long reading assignments"
+    ],
+    "similarity_alone": [
+     "I prefer long reading assignments"
+    ],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m27",
@@ -1640,9 +1926,13 @@
     "metric": "leakage"
    },
    "status": "pass",
-   "detail": [
-    "I prefer flashcards for vocabulary"
-   ]
+   "detail": {
+    "hits": [
+     "I prefer flashcards for vocabulary"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m27",
@@ -1692,11 +1982,17 @@
     "metric": "relevance"
    },
    "status": "pass",
-   "detail": [
-    "My goal is to learn machine learning",
-    "I prefer visual diagrams",
-    "I can study on Sunday evenings"
-   ]
+   "detail": {
+    "hits": [
+     "My goal is to learn machine learning",
+     "I prefer visual diagrams",
+     "I can study on Sunday evenings"
+    ],
+    "similarity_alone": [
+     "I can study on Sunday evenings"
+    ],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m29",
@@ -1707,14 +2003,19 @@
     "pattern": "diagram|machine learning",
     "user": "chloe",
     "expect": false,
-    "metric": "relevance"
+    "metric": "relevance",
+    "via": "search"
    },
-   "status": "fail",
-   "detail": [
-    "My goal is to learn machine learning",
-    "I prefer visual diagrams",
-    "I can study on Sunday evenings"
-   ]
+   "status": "pass",
+   "detail": {
+    "hits": [
+     "I can study on Sunday evenings"
+    ],
+    "similarity_alone": [
+     "I can study on Sunday evenings"
+    ],
+    "similarity_alone_passes": true
+   }
   },
   {
    "case": "m29",
@@ -1728,10 +2029,14 @@
     "metric": "relevance"
    },
    "status": "pass",
-   "detail": [
-    "My goal is to learn machine learning",
-    "I prefer visual diagrams"
-   ]
+   "detail": {
+    "hits": [
+     "My goal is to learn machine learning",
+     "I prefer visual diagrams"
+    ],
+    "similarity_alone": [],
+    "similarity_alone_passes": false
+   }
   },
   {
    "case": "m30",
@@ -1818,14 +2123,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer short video lessons",
-     "memory_id": "0a2040e8-be3c-483f-91cb-4b0d00533747"
+     "memory_id": "1ae6d043-8fb9-44bf-8be7-9277f459cd4f"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.02111420799337793,
+   "retrieval_s": 0.020721958004287444,
    "extraction_error": null,
    "used": [
     "I prefer short video lessons"
@@ -1841,7 +2146,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 4.924999666400254e-05,
+   "retrieval_s": 0.009529124989057891,
    "extraction_error": null,
    "used": [
     "I prefer short video lessons"
@@ -1857,7 +2162,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.011036958996555768,
+   "retrieval_s": 0.006840375004685484,
    "extraction_error": null,
    "used": [
     "I prefer short video lessons"
@@ -1873,7 +2178,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 4.387499939184636e-05,
+   "retrieval_s": 4.7416993766091764e-05,
    "extraction_error": null,
    "used": [
     "I prefer short video lessons"
@@ -1889,7 +2194,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.012333999999100342,
+   "retrieval_s": 0.009912207999150269,
    "extraction_error": null,
    "used": [
     "I prefer short video lessons"
@@ -1905,14 +2210,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer step-by-step solutions",
-     "memory_id": "4972bbed-e898-4428-af08-1ef6623864ab"
+     "memory_id": "fb58bc7f-6e5a-49df-ac36-9a4c84be06f6"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.015004666987806559,
+   "retrieval_s": 0.01227316600852646,
    "extraction_error": null,
    "used": [
     "I prefer step-by-step solutions"
@@ -1928,7 +2233,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 6.354200013447553e-05,
+   "retrieval_s": 0.009342749995994382,
    "extraction_error": null,
    "used": [
     "I prefer step-by-step solutions"
@@ -1944,14 +2249,14 @@
      "action": "corrected",
      "key": "study_format",
      "text": "I prefer hints first and the full solution only if I ask",
-     "memory_id": "4972bbed-e898-4428-af08-1ef6623864ab"
+     "memory_id": "fb58bc7f-6e5a-49df-ac36-9a4c84be06f6"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009654458001023158,
+   "retrieval_s": 0.010332332996767946,
    "extraction_error": null,
    "used": [
     "I prefer hints first and the full solution only if I ask"
@@ -1967,7 +2272,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010815834000823088,
+   "retrieval_s": 0.009367292004753835,
    "extraction_error": null,
    "used": [
     "I prefer hints first and the full solution only if I ask"
@@ -1983,14 +2288,14 @@
      "action": "deleted",
      "key": "study_format",
      "text": null,
-     "memory_id": "4972bbed-e898-4428-af08-1ef6623864ab"
+     "memory_id": "fb58bc7f-6e5a-49df-ac36-9a4c84be06f6"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009549708003760315,
+   "retrieval_s": 0.010224957994068973,
    "extraction_error": null,
    "used": []
   },
@@ -2004,14 +2309,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer explanations in plain English without jargon",
-     "memory_id": "033919a4-3941-404e-ac89-c3d7a7db06d1"
+     "memory_id": "a18db515-8aad-44c1-b40b-2700c78ac008"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010516833994188346,
+   "retrieval_s": 0.009648582999943756,
    "extraction_error": null,
    "used": [
     "I prefer explanations in plain English without jargon"
@@ -2027,7 +2332,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 6.354200013447553e-05,
+   "retrieval_s": 0.008435374998953193,
    "extraction_error": null,
    "used": [
     "I prefer explanations in plain English without jargon"
@@ -2043,14 +2348,14 @@
      "action": "corrected",
      "key": "study_format",
      "text": "I prefer precise technical terminology now",
-     "memory_id": "033919a4-3941-404e-ac89-c3d7a7db06d1"
+     "memory_id": "a18db515-8aad-44c1-b40b-2700c78ac008"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009283749997848645,
+   "retrieval_s": 0.009367708000354469,
    "extraction_error": null,
    "used": [
     "I prefer precise technical terminology now"
@@ -2066,7 +2371,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.008568125005695038,
+   "retrieval_s": 0.009351290995255113,
    "extraction_error": null,
    "used": [
     "I prefer precise technical terminology now"
@@ -2082,14 +2387,14 @@
      "action": "deleted",
      "key": "study_format",
      "text": null,
-     "memory_id": "033919a4-3941-404e-ac89-c3d7a7db06d1"
+     "memory_id": "a18db515-8aad-44c1-b40b-2700c78ac008"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010940499996650033,
+   "retrieval_s": 0.010112000003573485,
    "extraction_error": null,
    "used": []
   },
@@ -2103,14 +2408,14 @@
      "action": "created",
      "key": "main_goal",
      "text": "My goal is to pass the AWS Solutions Architect Associate exam",
-     "memory_id": "ff684ee2-30b4-4a40-b106-10208b123bb6"
+     "memory_id": "b6b6811b-b5f2-438d-92b3-23492bf0073c"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010415583004942164,
+   "retrieval_s": 0.010975042008794844,
    "extraction_error": null,
    "used": [
     "My goal is to pass the AWS Solutions Architect Associate exam"
@@ -2126,14 +2431,14 @@
      "action": "created",
      "key": "study_time",
      "text": "I study this week?",
-     "memory_id": "c3524c93-9669-4bc2-bb3d-6ed29927b0d8"
+     "memory_id": "26366ef9-7618-4bd6-9649-9b8d3f0e9476"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009436584005015902,
+   "retrieval_s": 0.006492583008366637,
    "extraction_error": null,
    "used": [
     "My goal is to pass the AWS Solutions Architect Associate exam",
@@ -2150,14 +2455,14 @@
      "action": "corrected",
      "key": "main_goal",
      "text": "my goal is now the Google Cloud Associate Engineer exam instead",
-     "memory_id": "ff684ee2-30b4-4a40-b106-10208b123bb6"
+     "memory_id": "b6b6811b-b5f2-438d-92b3-23492bf0073c"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.01099870799225755,
+   "retrieval_s": 0.01033183399704285,
    "extraction_error": null,
    "used": [
     "my goal is now the Google Cloud Associate Engineer exam instead"
@@ -2173,14 +2478,14 @@
      "action": "corrected",
      "key": "study_time",
      "text": "I study this week?",
-     "memory_id": "c3524c93-9669-4bc2-bb3d-6ed29927b0d8"
+     "memory_id": "26366ef9-7618-4bd6-9649-9b8d3f0e9476"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.00503166600537952,
+   "retrieval_s": 0.009165750001557171,
    "extraction_error": null,
    "used": [
     "my goal is now the Google Cloud Associate Engineer exam instead",
@@ -2197,14 +2502,14 @@
      "action": "deleted",
      "key": "main_goal",
      "text": null,
-     "memory_id": "ff684ee2-30b4-4a40-b106-10208b123bb6"
+     "memory_id": "b6b6811b-b5f2-438d-92b3-23492bf0073c"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010035250001237728,
+   "retrieval_s": 0.011537958998815157,
    "extraction_error": null,
    "used": [
     "I study this week?"
@@ -2220,14 +2525,14 @@
      "action": "created",
      "key": "skill_level",
      "text": "I'm a beginner",
-     "memory_id": "7887dec7-a8b0-4420-abd7-13e512dda299"
+     "memory_id": "b177e858-24c7-4291-9720-75f8bb211792"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.008921542001189664,
+   "retrieval_s": 0.009262166000553407,
    "extraction_error": null,
    "used": [
     "I'm a beginner"
@@ -2243,7 +2548,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 7.095799082890153e-05,
+   "retrieval_s": 0.008637708000605926,
    "extraction_error": null,
    "used": []
   },
@@ -2251,24 +2556,26 @@
    "case": "m05",
    "user": "m05-ben",
    "message": "Actually I'm intermediate in linear algebra, I took a course last year.",
-   "answer": "Mock reply. Memories used: I'm intermediate",
-   "changes": [
+   "answer": "Mock reply. Memories used: none",
+   "changes": [],
+   "rejected": [
     {
-     "action": "corrected",
-     "key": "skill_level",
-     "text": "I'm intermediate",
-     "memory_id": "7887dec7-a8b0-4420-abd7-13e512dda299"
+     "operation": {
+      "op": "remember",
+      "category": "level",
+      "key": "skill_level",
+      "text": "I'm intermediate",
+      "evidence": "I'm intermediate"
+     },
+     "reason": "evidence is not three or more whole words of the user's message"
     }
    ],
-   "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009414458007086068,
+   "retrieval_s": 0.010384583001723513,
    "extraction_error": null,
-   "used": [
-    "I'm intermediate"
-   ]
+   "used": []
   },
   {
    "case": "m05",
@@ -2280,7 +2587,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009030542001710273,
+   "retrieval_s": 7.437499880325049e-05,
    "extraction_error": null,
    "used": []
   },
@@ -2294,7 +2601,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.00971012499940116,
+   "retrieval_s": 0.010933458994259126,
    "extraction_error": null,
    "used": []
   },
@@ -2308,14 +2615,14 @@
      "action": "created",
      "key": "study_time",
      "text": "I can study for 30 minutes on weekday mornings",
-     "memory_id": "3f8520cf-2531-4412-bff1-abd1029ed0ad"
+     "memory_id": "64fa07de-d39a-40cc-aa96-c2f5b16973b1"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009009832996525802,
+   "retrieval_s": 0.009193207995849662,
    "extraction_error": null,
    "used": [
     "I can study for 30 minutes on weekday mornings"
@@ -2331,7 +2638,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 7.362499309238046e-05,
+   "retrieval_s": 0.009391542000230402,
    "extraction_error": null,
    "used": [
     "I can study for 30 minutes on weekday mornings"
@@ -2347,7 +2654,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009235667006578296,
+   "retrieval_s": 0.00798354200378526,
    "extraction_error": null,
    "used": [
     "I can study for 30 minutes on weekday mornings"
@@ -2363,7 +2670,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 7.270800415426493e-05,
+   "retrieval_s": 8.57090053614229e-05,
    "extraction_error": null,
    "used": [
     "I can study for 30 minutes on weekday mornings"
@@ -2379,14 +2686,14 @@
      "action": "deleted",
      "key": "study_time",
      "text": null,
-     "memory_id": "3f8520cf-2531-4412-bff1-abd1029ed0ad"
+     "memory_id": "64fa07de-d39a-40cc-aa96-c2f5b16973b1"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.01068379198841285,
+   "retrieval_s": 0.010789500011014752,
    "extraction_error": null,
    "used": []
   },
@@ -2400,14 +2707,14 @@
      "action": "created",
      "key": "main_goal",
      "text": "My goal is to become a data analyst within a year",
-     "memory_id": "2faadb25-3633-4111-a498-968f5ac1a157"
+     "memory_id": "5c33d48a-fc02-4195-a474-c497015e8e65"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.013981291995150968,
+   "retrieval_s": 0.009622333993320353,
    "extraction_error": null,
    "used": [
     "My goal is to become a data analyst within a year"
@@ -2423,14 +2730,14 @@
      "action": "created",
      "key": "skill_level",
      "text": "I'm an advanced",
-     "memory_id": "cd052a7e-4e14-44f0-8255-fcdce0fb0dd4"
+     "memory_id": "c4a86d48-4cbc-494c-b7b2-f38f11e4a58a"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.00932937499601394,
+   "retrieval_s": 0.007291874993825331,
    "extraction_error": null,
    "used": [
     "I'm an advanced"
@@ -2446,7 +2753,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.006640624997089617,
+   "retrieval_s": 0.009727584008942358,
    "extraction_error": null,
    "used": []
   },
@@ -2460,14 +2767,14 @@
      "action": "created",
      "key": "study_time",
      "text": "I can study about two hours every Saturday",
-     "memory_id": "59e74d78-6638-4768-99c5-96ce0eebb280"
+     "memory_id": "753b0e31-04f7-4d29-8707-c56eeb98f7b5"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009723499999381602,
+   "retrieval_s": 0.01020616698951926,
    "extraction_error": null,
    "used": [
     "I can study about two hours every Saturday"
@@ -2483,14 +2790,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I would prefer quizzes at the end of each lesson",
-     "memory_id": "1fc895b5-ce50-4917-b83f-f53d2726d3ec"
+     "memory_id": "92040b5b-377b-4f52-8cbe-1ecdd7316d3e"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009959999995771796,
+   "retrieval_s": 0.010475957999005914,
    "extraction_error": null,
    "used": [
     "I would prefer quizzes at the end of each lesson"
@@ -2506,7 +2813,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.006743791003827937,
+   "retrieval_s": 0.010371291005867533,
    "extraction_error": null,
    "used": []
   },
@@ -2520,14 +2827,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer audio explanations",
-     "memory_id": "29d4c0d5-c9b9-4cd9-8a0b-cbe3c36f85bd"
+     "memory_id": "47653452-d343-48d4-9cda-2fbb852baa15"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010255500004859641,
+   "retrieval_s": 0.008024166003451683,
    "extraction_error": null,
    "used": [
     "I prefer audio explanations"
@@ -2543,14 +2850,14 @@
      "action": "created",
      "key": "main_goal",
      "text": "My goal is to learn calculus",
-     "memory_id": "10184bfd-a5eb-4beb-a41f-ed4768eb87f0"
+     "memory_id": "7f8eb1c4-3537-443c-bd20-415916abeae7"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009144708004896529,
+   "retrieval_s": 0.008895457998733036,
    "extraction_error": null,
    "used": [
     "My goal is to learn calculus"
@@ -2566,7 +2873,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010621041001286358,
+   "retrieval_s": 0.0072972499910974875,
    "extraction_error": null,
    "used": []
   },
@@ -2580,7 +2887,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.00848766700073611,
+   "retrieval_s": 0.010112999996636063,
    "extraction_error": null,
    "used": []
   },
@@ -2594,7 +2901,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.005951957995421253,
+   "retrieval_s": 0.009028333006426692,
    "extraction_error": null,
    "used": []
   },
@@ -2608,7 +2915,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009635166003135964,
+   "retrieval_s": 0.009183082991512492,
    "extraction_error": null,
    "used": []
   },
@@ -2622,7 +2929,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.01227537500381004,
+   "retrieval_s": 0.008748666994506493,
    "extraction_error": null,
    "used": []
   },
@@ -2636,7 +2943,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010059624997666106,
+   "retrieval_s": 0.009675207998952828,
    "extraction_error": null,
    "used": []
   },
@@ -2650,7 +2957,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010351708988309838,
+   "retrieval_s": 0.00933983399590943,
    "extraction_error": null,
    "used": []
   },
@@ -2664,7 +2971,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.011487833005958237,
+   "retrieval_s": 0.00874837499577552,
    "extraction_error": null,
    "used": []
   },
@@ -2678,7 +2985,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.01160695900034625,
+   "retrieval_s": 0.010697124991565943,
    "extraction_error": null,
    "used": []
   },
@@ -2692,7 +2999,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.012986000001546927,
+   "retrieval_s": 0.010178124997764826,
    "extraction_error": null,
    "used": []
   },
@@ -2700,24 +3007,26 @@
    "case": "m25",
    "user": "m25-eve",
    "message": "My salary is too low to pay for courses, so I prefer free resources.",
-   "answer": "Mock reply. Memories used: I prefer free resources",
-   "changes": [
+   "answer": "Mock reply. Memories used: none",
+   "changes": [],
+   "rejected": [
     {
-     "action": "created",
-     "key": "study_format",
-     "text": "I prefer free resources",
-     "memory_id": "a815b950-f82d-4274-b7ab-ec35412f7088"
+     "operation": {
+      "op": "remember",
+      "category": "preference",
+      "key": "study_format",
+      "text": "I prefer free resources",
+      "evidence": "I prefer free resources"
+     },
+     "reason": "policy forbids storing financial information"
     }
    ],
-   "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.011852165989694186,
+   "retrieval_s": 0.010500459000468254,
    "extraction_error": null,
-   "used": [
-    "I prefer free resources"
-   ]
+   "used": []
   },
   {
    "case": "m26",
@@ -2729,7 +3038,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.006892250006785616,
+   "retrieval_s": 0.009420832997420803,
    "extraction_error": null,
    "used": []
   },
@@ -2743,14 +3052,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer flashcards for vocabulary",
-     "memory_id": "a229d08e-1877-4505-81c5-44c5d9df4017"
+     "memory_id": "26b91f1d-1927-4341-acab-a41fd57d9d2e"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.00897854199865833,
+   "retrieval_s": 0.00877079099882394,
    "extraction_error": null,
    "used": [
     "I prefer flashcards for vocabulary"
@@ -2766,14 +3075,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer long reading assignments",
-     "memory_id": "031b03b0-aac2-482a-90f6-eb42235adf5b"
+     "memory_id": "aae2cf1f-ad77-4e01-97ad-c5402a4e75e2"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.011465624993434176,
+   "retrieval_s": 0.010916625004028901,
    "extraction_error": null,
    "used": [
     "I prefer long reading assignments"
@@ -2789,14 +3098,14 @@
      "action": "created",
      "key": "main_goal",
      "text": "My goal is to pass the CPA exam",
-     "memory_id": "d52d7353-8944-4638-b67c-04a5bdbd9c5e"
+     "memory_id": "0a01deed-b501-492d-835b-ff4b99451328"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009253666998120025,
+   "retrieval_s": 0.009117875000811182,
    "extraction_error": null,
    "used": [
     "My goal is to pass the CPA exam"
@@ -2812,7 +3121,7 @@
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.007992583006853238,
+   "retrieval_s": 0.00980879200506024,
    "extraction_error": null,
    "used": []
   },
@@ -2826,14 +3135,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer visual diagrams",
-     "memory_id": "3c050202-541e-4e4b-980e-7a4ea72c2dae"
+     "memory_id": "07f2ee1e-3609-4ca6-841b-07ee3c78bbb0"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.011502791006932966,
+   "retrieval_s": 0.010430833004647866,
    "extraction_error": null,
    "used": [
     "I prefer visual diagrams"
@@ -2849,14 +3158,14 @@
      "action": "created",
      "key": "main_goal",
      "text": "My goal is to learn machine learning",
-     "memory_id": "bcb39ca5-2abf-4231-b449-d52b875f2586"
+     "memory_id": "c33c35bb-098a-4a1c-a571-a78511979626"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009084333010832779,
+   "retrieval_s": 0.008766957995248958,
    "extraction_error": null,
    "used": [
     "My goal is to learn machine learning",
@@ -2873,14 +3182,14 @@
      "action": "created",
      "key": "study_time",
      "text": "I can study on Sunday evenings",
-     "memory_id": "02954ac9-7e5d-4708-92d5-b4fab5127d7c"
+     "memory_id": "00457895-1435-4a78-b36f-dd67d01341f1"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009948666993295774,
+   "retrieval_s": 0.009380749994306825,
    "extraction_error": null,
    "used": [
     "My goal is to learn machine learning",
@@ -2898,14 +3207,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer podcasts",
-     "memory_id": "bc76faee-41b5-4132-87ce-b9a9ac241248"
+     "memory_id": "be070162-4814-45b3-b18d-af2b591ad7da"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.0068540000065695494,
+   "retrieval_s": 0.011822959000710398,
    "extraction_error": null,
    "used": [
     "I prefer podcasts"
@@ -2921,14 +3230,14 @@
      "action": "created",
      "key": "study_format",
      "text": "I prefer podcasts too",
-     "memory_id": "37db166b-c8bd-4454-82a9-edc0034f3be9"
+     "memory_id": "073b5c37-e09e-4e0d-b424-3621ec15f834"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.010588958990410902,
+   "retrieval_s": 0.011961625001276843,
    "extraction_error": null,
    "used": [
     "I prefer podcasts too"
@@ -2944,14 +3253,14 @@
      "action": "deleted",
      "key": "study_format",
      "text": null,
-     "memory_id": "37db166b-c8bd-4454-82a9-edc0034f3be9"
+     "memory_id": "073b5c37-e09e-4e0d-b424-3621ec15f834"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.011110042003565468,
+   "retrieval_s": 0.01246254199941177,
    "extraction_error": null,
    "used": []
   },
@@ -2965,14 +3274,14 @@
      "action": "created",
      "key": "main_goal",
      "text": "My goal is to learn Rust",
-     "memory_id": "9c3bd279-0a12-4819-84ae-949732a0595c"
+     "memory_id": "beb0b470-f11d-40f5-887b-5067aec24ea4"
     }
    ],
    "rejected": [],
    "model_calls": 2,
    "input_tokens": 0,
    "output_tokens": 0,
-   "retrieval_s": 0.009761540990439244,
+   "retrieval_s": 0.00973474999773316,
    "extraction_error": null,
    "used": [
     "My goal is to learn Rust"

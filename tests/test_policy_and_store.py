@@ -3,7 +3,7 @@ import pytest
 from learnmem.policy import Forget, Remember, check, denied
 from learnmem.store import LimitReached, NotFound
 
-MESSAGE = "Honestly, I prefer short video lessons over reading."
+MESSAGE = "Honestly, I prefer short video lessons over reading. Please forget my old goal."
 
 
 def op(text="Prefers short video lessons", evidence="I prefer short video lessons"):
@@ -12,26 +12,38 @@ def op(text="Prefers short video lessons", evidence="I prefer short video lesson
 
 
 @pytest.mark.parametrize(
-    ("operation", "reason"),
+    ("operation", "message", "reason"),
     [
-        (op(), None),
-        (op(evidence="i  PREFER short video lessons"), None),
-        (op(evidence="I prefer long books"), "evidence is not part"),
-        (op(text="Password is hunter2 for videos"), "credential"),
-        (op(text="Takes medication for focus"), "health"),
-        (Forget(op="forget", key="study_format", evidence="I prefer short"), None),
-        (Forget(op="forget", key="other_key", evidence="I prefer short"), "no memory has this key"),
+        (op(), MESSAGE, None),
+        (op(evidence="i  PREFER short video lessons"), MESSAGE, None),
+        (op(evidence="I prefer long books"), MESSAGE, "not three or more whole words"),
+        (op(evidence="<message></message>"), MESSAGE, "not three or more whole words"),
+        (op(evidence="the"), MESSAGE, "not three or more whole words"),
+        (op(evidence="refer short video"), MESSAGE, "not three or more whole words"),  # mid-word
+        (op(text="Has diabetes and is Muslim"), MESSAGE, "not based on the evidence"),
+        (op(), "I have dyslexia, so I prefer short video lessons.", "health"),
+        (op(text="Prefers short video lessons, password hunter2",
+            evidence="I prefer short video lessons, password hunter2"),
+         "I prefer short video lessons, password hunter2", "credential"),
+        (Forget(op="forget", key="study_format", evidence="Please forget my old goal"), MESSAGE,
+         None),
+        (Forget(op="forget", key="study_format", evidence="I prefer short video"), MESSAGE,
+         "does not ask to forget"),
+        (Forget(op="forget", key="other_key", evidence="Please forget my old goal"), MESSAGE,
+         "no memory has this key"),
     ],
-)
-def test_policy_checks(operation, reason):
-    result = check(operation, MESSAGE, {"study_format"})
-    assert (result is None) if reason is None else (reason in result)
+)  # fmt: skip
+def test_policy_checks(operation, message, reason):
+    result = check(operation, message, {"study_format"})
+    assert (result is None) if reason is None else (reason in result), result
 
 
 @pytest.mark.parametrize(
     "text",
-    ["mail me at ana@example.org", "call +1 555 010 9999", "card 4111 1111 1111 1111",
-     "my salary is low", "I go to church on Sundays"],
+    ["mail me at ana@example.org", "call +1 555 010 9999", "call 555.123.4567",
+     "card 4111 1111 1111 1111", "my salary is low", "I go to church on Sundays",
+     "my passwords", "takes medications", "has_adhd", "I am autistic", "p\u0430ssword",
+     "I am Catholic", "my therapist says"],
 )  # fmt: skip
 def test_deny_list(text):
     assert denied(text)

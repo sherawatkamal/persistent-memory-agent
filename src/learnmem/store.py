@@ -99,6 +99,7 @@ class MemoryStore:
         )
         if not local:
             self.memory.embedding_model = HashingEmbedder()
+        self._refuse_entity_extraction()
         self.lock = threading.RLock()
         self.audit: list[tuple[float, str, str, str]] = []
         self._harden_vector_storage()
@@ -213,6 +214,17 @@ class MemoryStore:
         for cache_key in [k for k in self.cache if k[0] == user_id]:
             del self.cache[cache_key]
         self.audit.append((self.clock(), user_id, event, memory_id))
+
+    @staticmethod
+    def _refuse_entity_extraction() -> None:
+        """Mem0 links entities (words of a memory) in a second collection when spaCy is
+        installed, and cleans it up only in the process that created them. Deletion could then
+        leave fragments behind, so this configuration is refused."""
+        import importlib.util
+
+        if importlib.util.find_spec("spacy") is not None:
+            raise RuntimeError("spaCy is installed: Mem0 entity linking would keep fragments of "
+                               "deleted memories. Remove spaCy from this environment.")  # fmt: skip
 
     def _harden_vector_storage(self) -> None:
         """Make SQLite zero deleted rows in Qdrant's local files.

@@ -49,7 +49,7 @@ def test_invented_and_forbidden_memories_are_rejected(agent, session):
     )  # fmt: skip
     result = agent(llm).turn("ana", session(), "I have ADHD, so keep it short.")
     assert [r.reason[:20] for r in result.rejected] == [
-        "evidence is not part", "policy forbids stori"]  # fmt: skip
+        "evidence is not thre", "policy forbids stori"]  # fmt: skip
     assert result.changes == []
 
 
@@ -124,3 +124,46 @@ def test_one_malformed_operation_does_not_void_the_others(agent, session):
     result = agent(llm).turn("ana", session(), "I prefer diagrams now.")
     assert [c.action for c in result.changes] == ["created"]
     assert result.rejected[0].reason.startswith("malformed: evidence")
+
+
+def test_dashboard_corrections_follow_the_deny_list(agent, store):
+    from learnmem.agent import PolicyViolation
+
+    _, record = store.remember("ana", "goal", "main_goal", "Learn statistics")
+    with pytest.raises(PolicyViolation, match="credential"):
+        agent().correct("ana", record.id, "Password is hunter2")
+
+
+def test_forget_after_a_dashboard_delete_is_not_an_error(agent, session, store):
+    bot = agent()
+    bot.turn("ana", session(), "I prefer diagrams.")
+    original = store.delete
+    store.delete = lambda user, memory_id: (original(user, memory_id), original(user, memory_id))
+    result = bot.turn("ana", session(), "Please forget my diagrams preference.")
+    assert [c.action for c in result.changes] == ["deleted"]
+
+
+def test_entity_linking_is_refused(monkeypatch, settings):
+    import importlib.util
+
+    from learnmem.store import MemoryStore
+
+    real = importlib.util.find_spec
+    monkeypatch.setattr(
+        importlib.util,
+        "find_spec",
+        lambda name, *a: object() if name == "spacy" else real(name, *a),
+    )
+    with pytest.raises(RuntimeError, match="spaCy"):
+        MemoryStore(settings.model_copy(update={"data_dir": settings.data_dir / "other"}))
+
+
+def test_expired_transcripts_are_erased_without_a_new_session(db, session):
+    now = [0.0]
+    db.clock = lambda: now[0]
+    old = session("ana")
+    db.add_turns(old, ("learner", "secret plan"))
+    now[0] = db.ttl + 1
+    with pytest.raises(SessionNotFound):
+        db.check_session("ana", old)
+    assert db.recent_turns(old, 5) == []

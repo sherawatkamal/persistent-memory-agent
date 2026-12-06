@@ -70,6 +70,7 @@ class Database:
         return session_id
 
     def check_session(self, user_id: str, session_id: str) -> None:
+        self.expire()  # transcripts of expired sessions are erased on every request
         rows = self._run(
             "SELECT started_at FROM sessions WHERE id = ? AND user_id = ?", session_id, user_id
         )
