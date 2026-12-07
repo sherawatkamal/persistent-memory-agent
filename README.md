@@ -65,7 +65,9 @@ make ui                                      # Streamlit client
 
 `MEM_LLM_PROVIDER=mock` runs without a model; its rule-based extractor is not a model. The model id comes only from `MEM_LLM_MODEL`. Mem0 telemetry is switched off, and Mem0's directory is kept inside `MEM_DATA_DIR`.
 
-![UI screenshot](assets/ui.png)
+![Chat with the real model: two memories created from the learner's message, then used in the next answer](assets/ui.png)
+
+![Memory dashboard: inspect, correct or delete each memory](assets/ui_dashboard.png)
 
 ## API
 
