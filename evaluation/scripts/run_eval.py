@@ -201,7 +201,9 @@ def main() -> int:
         "arm": arm,
         "model": llm.model,
         "code_commit": git("rev-parse", "HEAD"),
-        "code_changed_since_commit": bool(git("status", "--porcelain", "src", "evaluation")),
+        "code_changed_since_commit": bool(
+            git("status", "--porcelain", "src", "evaluation/scripts", "evaluation/datasets")
+        ),
         "settings": settings.model_dump(
             mode="json", exclude={"jwt_secret", "llm_api_key", "data_dir"}
         ),
